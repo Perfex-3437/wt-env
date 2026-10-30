@@ -1,0 +1,5 @@
+version = 1
+base_env = ".env"
+
+# `wt-env init` creates this file automatically.
+# `wt-env add feature/login` creates ../feature/login and copies .env there.

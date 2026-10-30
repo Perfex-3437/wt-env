@@ -1,0 +1,7 @@
+.env
+.env.*
+!.env.example
+.wt-env.toml
+*.test
+bin/
+.wt-env.base
