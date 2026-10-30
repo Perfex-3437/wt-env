@@ -1,6 +1,30 @@
 # wt-env
 
-A dependency-free Go CLI for managing `.env` files across Git worktrees.
+A lightweight, local-first Go CLI for solo and indie developers who run multiple
+Git worktrees at the same time and want isolated `.env` files without manually
+reassigning development ports.
+
+`wt-env` is intentionally small. It is not an enterprise secrets platform or a
+team environment-management service. It is a practical desktop utility for one
+developer working across parallel branches.
+
+## Release positioning
+
+Current release: **v0.1.0-beta**
+
+Target users:
+
+- Solo developers
+- Indie hackers
+- Small side-project teams
+- Local full-stack developers using parallel Git branches
+
+The standalone binaries do not require Go at runtime, but they do require Git to
+be installed and available on `PATH`.
+
+The Linux binary has been tested in a Linux environment. The Windows binary is
+cross-compiled for Windows amd64 and should be tested on Windows before relying
+on it for an important project.
 
 ## Build
 
@@ -93,6 +117,34 @@ For worktrees created by `wt-env add`, the `.wt-env.base` sidecar lets the comma
 For an existing worktree without a sidecar, `sync` is conservative: existing variables are preserved and only new master variables are appended. This avoids overwriting unknown local changes.
 
 If an active worktree has no `.env`, `sync` initializes it from master, applies its worktree offset, and records a baseline.
+
+## Privacy and practical limitations
+
+`wt-env` is designed for local solo development:
+
+- It runs Git commands locally through `os/exec`.
+- It does not upload `.env` contents to a server.
+- It does not encrypt, rotate, or centrally manage secrets.
+- It copies environment values between local worktrees, so protect the machine and repository appropriately.
+- It assumes the developer trusts the local repository, Git installation, and worktree paths.
+- It does not automatically update Docker port mappings, hardcoded application ports, or external service URLs.
+
+Do not treat `wt-env` as a replacement for a dedicated secrets manager when working in a team,
+shared machine, CI environment, or production infrastructure.
+
+## Support scope
+
+The beta release is intended to be straightforward to install and use for common solo-project
+workflows. Support should focus on:
+
+- Installation and PATH issues
+- Git worktree command failures
+- `.env` merge behavior
+- Port-offset behavior
+- Reproducible bugs on supported Linux amd64 and Windows amd64 environments
+
+There is no hosted service, account system, telemetry, or lifetime update promise attached to the
+local binary. Future versions may be sold separately.
 
 Example:
 
