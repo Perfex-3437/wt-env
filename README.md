@@ -10,7 +10,7 @@ developer working across parallel branches.
 
 ## Release positioning
 
-Current release: **v0.1.0-beta**
+Current release: **v1.0.0**
 
 Target users:
 
@@ -134,7 +134,7 @@ shared machine, CI environment, or production infrastructure.
 
 ## Support scope
 
-The beta release is intended to be straightforward to install and use for common solo-project
+This release is intended to be straightforward to install and use for common solo-project
 workflows. Support should focus on:
 
 - Installation and PATH issues

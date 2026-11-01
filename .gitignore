@@ -5,3 +5,4 @@
 *.test
 bin/
 .wt-env.base
+releases/
